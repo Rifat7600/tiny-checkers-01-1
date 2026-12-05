@@ -51,13 +51,13 @@ def q(b,s,a,be,y):
  ms=gen(b,s)
  if not ms:return -9999+y
  if not ms[0][2]:return ev(b,s)
+ o=-99999
  for m in ms:
   N[0]+=1
   if N[0]>BUD:raise TimeoutError
   v=-q(app(b,m),-s,-be,-a,y+1)
-  if v>=be:return be
-  if v>a:a=v
- return a
+  if v>o:o=v
+ return o
 def sr(b,s,d,a,be,y):
  N[0]+=1
  if N[0]>BUD:raise TimeoutError
@@ -85,11 +85,11 @@ def best(b,s):
  bm=ms[0];N[0]=0
  for d in range(1,10):
   try:
-   a=-99999
+   a=-99999;cm=bm
    for m in ms:
     v=-sr(app(b,m),-s,d-1,-99999,-a,1)
-    if v>a:a=v;bm=m
-   D[0]=d
+    if v>a:a=v;cm=m
+   bm=cm;D[0]=d
   except TimeoutError:break
  return bm
 def post(p,o):
