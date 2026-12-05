@@ -46,15 +46,12 @@ def ev(b,s):
    v=100+3*r if p==1 else 100+3*(7-r) if p==-1 else 136-abs(f-3)-abs(r-3)
    t+=v if p>0 else -v
  return s*t
-N=[0];TT={}
+N=[0];TT={};D=[0]
 def q(b,s,a,be,y):
  ms=gen(b,s)
  if not ms:return -9999+y
- v=ev(b,s)
- if v>=be:return be
- if v>a:a=v
+ if not ms[0][2]:return ev(b,s)
  for m in ms:
-  if not m[2]:continue
   N[0]+=1
   if N[0]>BUD:raise TimeoutError
   v=-q(app(b,m),-s,-be,-a,y+1)
@@ -73,7 +70,8 @@ def sr(b,s,d,a,be,y):
   if e[0]==1 and e[1]>=be:return e[1]
   if e[0]==2 and e[1]<=a:return e[1]
  o=-99999
- for m in sorted(ms,key=lambda m:-sum(100 if abs(b[x])==1 else 130 for x in m[2])):
+ if ms[0][2]:ms.sort(key=lambda m:-sum(100 if abs(b[x])==1 else 130 for x in m[2]))
+ for m in ms:
   v=-sr(app(b,m),-s,d-1,-be,-a,y+1)
   if v>o:o=v
   if v>a:a=v
@@ -91,6 +89,7 @@ def best(b,s):
    for m in ms:
     v=-sr(app(b,m),-s,d-1,-99999,-a,1)
     if v>a:a=v;bm=m
+   D[0]=d
   except TimeoutError:break
  return bm
 def post(p,o):
