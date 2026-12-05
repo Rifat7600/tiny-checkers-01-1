@@ -104,7 +104,7 @@ def run():
    p=g['position'].split();b=[0]*32
    for i,ch in enumerate(p[0]):b[i]={'b':1,'B':2,'w':-1,'W':-2}.get(ch,0)
    s=1 if p[1]=='b' else -1;rt=g.get('opponent_rating') or 0
-   BUD=8000 if rt<700 else 20000 if rt<1100 else 40000
+   BUD=6000 if rt<700 else 12000 if rt<1100 else 24000
    m=best(b,s)
    try:g=post('/move',{'game':g['game'],'move':''.join(NM[x] for x in (m[0],)+m[1])})
    except Exception:
